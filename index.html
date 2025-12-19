@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Anting Online Yani</title>
+    <style>
+        :root {
+            --primary-color: #9d7e79;
+            --secondary-color: #c5a9a3;
+            --accent-color: #d4a574;
+            --light-color: #f8f4f1;
+            --dark-color: #5a4d48;
+            --text-color: #333;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f5f2;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            padding: 0.3rem 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+        
+        nav ul li a::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: var(--border-radius);
+            transition: background-color 0.3s;
+        }
+        
+        .cart-icon:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(157, 126, 121, 0.85), rgba(157, 126, 121, 0.95));
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://images.unsplash.com/photo-1590662793825-4c30c5df8eda?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+            z-index: -1;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #c58a54;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+        
+        .products-section {
+            padding: 2rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            font-size: 2rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: all 0.3s;
+            border: 1px solid #eee;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-title {
+            font-weight: bold;
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+            color: var(--dark-color);
+            height: 60px;
+            overflow: hidden;
+        }
+        
+        .product-colors {
+            display: flex;
+            gap: 8px;
+            margin: 0.8rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .color-option {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #ddd;
+            font-weight: 500;
+        }
+        
+        .color-option.selected {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .color-silver {
+            background-color: #f0f0f0;
+        }
+        
+        .color-gold {
+            background-color: #f8e0a0;
+        }
+        
+        .color-rose-gold {
+            background-color: #f0c8c8;
+        }
+        
+        .product-price {
+            color: var(--accent-color);
+            font-weight: bold;
+            margin: 1rem 0;
+            font-size: 1.3rem;
+        }
+        
+        .product-stock {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .stock-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+        
+        .stock-high {
+            background-color: #4CAF50;
+        }
+        
+        .stock-medium {
+            background-color: #FF9800;
+        }
+        
+        .stock-low {
+            background-color: #F44336;
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        
+        .add-to-cart:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .cart-content {
+            background-color: white;
+            width: 90%;
+            max-width: 700px;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: slideIn 0.3s;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #666;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+        
+        .close-cart:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .cart-items {
+            margin-bottom: 1.5rem;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.2s;
+        }
+        
+        .cart-item:hover {
+            background-color: #f9f9f9;
+            border-radius: 4px;
+            padding: 1.2rem;
+            margin: 0 -1rem;
+        }
+        
+        .cart-item-image {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-right: 1rem;
+        }
+        
+        .cart-item-info {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cart-item-title {
+            font-weight: bold;
+            margin-bottom: 0.3rem;
+            font-size: 1.1rem;
+        }
+        
+        .cart-item-color {
+            font-size: 0.85rem;
+            color: #777;
+            margin-bottom: 0.5rem;
+        }
+        
+        .cart-item-price {
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            margin: 0 1.5rem;
+            background-color: #f5f5f5;
+            border-radius: 20px;
+            padding: 5px;
+        }
+        
+        .quantity-btn {
+            background-color: #ddd;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: background-color 0.2s;
+        }
+        
+        .quantity-btn:hover {
+            background-color: #ccc;
+        }
+        
+        .quantity {
+            margin: 0 0.8rem;
+            font-weight: bold;
+            min-width: 30px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        .remove-item {
+            background: none;
+            border: none;
+            color: #f44336;
+            cursor: pointer;
+            font-weight: bold;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+            font-size: 0.9rem;
+        }
+        
+        .remove-item:hover {
+            background-color: #ffebee;
+        }
+        
+        .cart-total {
+            text-align: right;
+            font-weight: bold;
+            font-size: 1.4rem;
+            margin: 1.5rem 0;
+            color: var(--dark-color);
+            padding: 1rem;
+            background-color: #f9f5f2;
+            border-radius: var(--border-radius);
+        }
+        
+        .cart-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .checkout-btn {
+            flex: 1;
+            padding: 1rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-size: 1.1rem;
+        }
+        
+        .checkout-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .whatsapp-checkout-btn {
+            flex: 1;
+            padding: 1rem;
+            background-color: #25D366;
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .whatsapp-checkout-btn:hover {
+            background-color: #128C7E;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .product-options {
+            margin: 1rem 0;
+            padding: 0.8rem;
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+        }
+        
+        .option-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--dark-color);
+        }
+        
+        .color-select {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.2rem;
+            color: var(--accent-color);
+            font-size: 1.3rem;
+        }
+        
+        .footer-section p {
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+        }
+        
+        .footer-section a {
+            color: #e8d6d6;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+        
+        .whatsapp-contact {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 1rem 0;
+            padding: 0.8rem;
+            background-color: rgba(37, 211, 102, 0.1);
+            border-radius: var(--border-radius);
+            border-left: 4px solid #25D366;
+        }
+        
+        .whatsapp-contact span {
+            font-weight: bold;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #666;
+            margin-top: 2rem;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+            font-size: 1.1rem;
+            grid-column: 1 / -1;
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            z-index: 1000;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            max-width: 350px;
+            animation: slideInNotification 0.3s;
+        }
+        
+        @keyframes slideInNotification {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .notification-icon {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                margin: 0 0.5rem 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+                padding: 0 1rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+                padding: 0 1rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1.5rem;
+            }
+            
+            .cart-content {
+                width: 95%;
+                padding: 1.5rem;
+            }
+            
+            .cart-item {
+                flex-wrap: wrap;
+            }
+            
+            .cart-item-info {
+                width: 100%;
+                margin-bottom: 1rem;
+            }
+            
+            .cart-item-quantity {
+                margin: 0.5rem 0;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .remove-item {
+                margin-top: 0.5rem;
+            }
+            
+            .cart-actions {
+                flex-direction: column;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-section {
+                min-width: 100%;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+        }
+        
+        .filter-section {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
+        }
+        
+        .filter-title {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+        
+        .filter-options {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 0.5rem 1.2rem;
+            background-color: var(--light-color);
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+        
+        .filter-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .filter-btn:hover:not(.active) {
+            background-color: #e8e8e8;
+        }
+        
+        .color-badge {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+        
+        .silver-badge {
+            background-color: #c0c0c0;
+        }
+        
+        .gold-badge {
+            background-color: #ffd700;
+        }
+        
+        .rose-gold-badge {
+            background-color: #e0a1a1;
+        }
+        
+        .search-section {
+            margin-bottom: 2rem;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(157, 126, 121, 0.1);
+        }
+        
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            background-color: white;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .stat-item {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .stat-number {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.3rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">💎</div>
+                    <div>Toko Anting Yani</div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#products">Produk</a></li>
+                        <li><a href="#about">Tentang</a></li>
+                        <li><a href="#contact">Kontak</a></li>
+                        <li class="cart-icon" id="cartIcon">
+                            <span>🛒 Keranjang</span>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Koleksi Anting Eksklusif Handayani Malau</h1>
+            <p>30 model anting terbaik dengan 3 pilihan warna (Silver, Gold, Rose Gold). Total 90 varian produk!</p>
+            <a href="#products" class="btn">Lihat Koleksi</a>
+        </div>
+    </section>
+
+    <section class="products-section" id="products">
+        <div class="container">
+            <h2 class="section-title">Koleksi Anting Kami</h2>
+            
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-number">30</span>
+                    <span>Model Produk</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">90</span>
+                    <span>Varian Warna</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">500+</span>
+                    <span>Stok Tersedia</span>
+                </div>
+            </div>
+            
+            <div class="search-section">
+                <input type="text" class="search-input" id="searchInput" placeholder="Cari produk anting...">
+            </div>
+            
+            <div class="filter-section">
+                <h3 class="filter-title">Filter Berdasarkan Warna:</h3>
+                <div class="filter-options">
+                    <button class="filter-btn active" data-color="all">Semua Warna</button>
+                    <button class="filter-btn" data-color="Silver">
+                        <span class="color-badge silver-badge"></span> Silver
+                    </button>
+                    <button class="filter-btn" data-color="Gold">
+                        <span class="color-badge gold-badge"></span> Gold
+                    </button>
+                    <button class="filter-btn" data-color="Rose Gold">
+                        <span class="color-badge rose-gold-badge"></span> Rose Gold
+                    </button>
+                </div>
+            </div>
+            
+            <div class="products-grid" id="productsGrid">
+                <div class="loading">Memuat produk...</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Keranjang Belanja</h2>
+                <button class="close-cart" id="closeCart">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <div class="empty-cart">Keranjang belanja Anda kosong</div>
+            </div>
+            <div class="cart-total" id="cartTotal" style="display: none;">
+                Total: Rp <span id="totalAmount">0</span>
+            </div>
+            <div class="cart-actions" id="cartActions" style="display: none;">
+                <button class="checkout-btn" id="clearCartBtn">Kosongkan Keranjang</button>
+                <button class="whatsapp-checkout-btn" id="whatsappCheckoutBtn">
+                    <span>💬</span> Pesan via WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Toko Anting Yani</h3>
+                    <p>Menyediakan 30 model anting berkualitas dengan 3 pilihan warna (Silver, Gold, Rose Gold) untuk tampilan sehari-hari maupun acara spesial Anda.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Kontak & Pembayaran</h3>
+                    <p>Email: info@tokoyani.com</p>
+                    <p>Telepon: 082210481906</p>
+                    <div class="whatsapp-contact">
+                        <span>📱 WhatsApp:</span> +62 822-9529-0173
+                    </div>
+                    <p>Alamat: Jl. Apalah No. 123, Tangerang</p>
+                    <p><strong>Pembayaran via WhatsApp langsung!</strong></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Link Cepat</h3>
+                    <p><a href="#home">Beranda</a></p>
+                    <p><a href="#products">Produk</a></p>
+                    <p><a href="#about">Tentang Kami</a></p>
+                    <p><a href="#contact">Kontak</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Toko Anting Yani. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data produk lengkap 30 produk dengan 3 warna masing-masing (total 90 varian)
+        const products = [
+            // Produk 1-15 (sudah ada sebelumnya)
+            { id: 1, name: "Anting Stud Classic", color: "Silver", stock: 15, price: 50000, image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 2, name: "Anting Stud Classic", color: "Gold", stock: 12, price: 52000, image: "https://images.unsplash.com/photo-1605100958825-7c4d6622f2d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 3, name: "Anting Stud Classic", color: "Rose Gold", stock: 10, price: 55000, image: "https://images.unsplash.com/photo-1512496015854-93d5494d8ffb?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            
+            { id: 4, name: "Anting Hoop Lingkaran", color: "Silver", stock: 14, price: 54000, image: "https://images.unsplash.com/photo-1603974373537-5a4cae4b21c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 5, name: "Anting Hoop Lingkaran", color: "Gold", stock: 18, price: 55000, image: "https://images.unsplash.com/photo-1600363165989-b6bcebd7ebd4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 6, name: "Anting Hoop Lingkaran", color: "Rose Gold", stock: 12, price: 58000, image: "https://images.unsplash.com/photo-1605100958949-7bb5b37d3c94?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            
+            { id: 7, name: "Anting Drop Kristal", color: "Silver", stock: 10, price: 60000, image: "https://images.unsplash.com/photo-1594576722169-a6d6c8fbc6e4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 8, name: "Anting Drop Kristal", color: "Gold", stock: 8, price: 62000, image: "https://images.unsplash.com/photo-1593642532842-98d0fd5ebc1a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 9, name: "Anting Drop Kristal", color: "Rose Gold", stock: 12, price: 61000, image: "https://images.unsplash.com/photo-1605100940452-80b0778034eb?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            
+            { id: 10, name: "Anting Dangle Mutiara", color: "Silver", stock: 9, price: 65000, image: "https://images.unsplash.com/photo-1605100958835-bc7d4d43dfa3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 11, name: "Anting Dangle Mutiara", color: "Gold", stock: 7, price: 66000, image: "https://images.unsplash.com/photo-1603974373279-4253165c249c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 12, name: "Anting Dangle Mutiara", color: "Rose Gold", stock: 8, price: 67000, image: "https://images.unsplash.com/photo-1605100958825-7c4d6622f2d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            
+            { id: 13, name: "Anting Chandelier Etnik", color: "Silver", stock: 6, price: 70000, image: "https://images.unsplash.com/photo-1603974372943-3c51b9e8be36?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 14, name: "Anting Chandelier Etnik", color: "Gold", stock: 10, price: 72000, image: "https://images.unsplash.com/photo-1605100958835-bc7d4d43dfa3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 15, name: "Anting Chandelier Etnik", color: "Rose Gold", stock: 9, price: 71000, image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            
+            // Produk 16-30 (tambahan)
+            { id: 16, name: "Anting Threader Tipis", color: "Silver", stock: 15, price: 52000, image: "https://images.unsplash.com/photo-1590662793911-0f03df8dcd4c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 17, name: "Anting Threader Tipis", color: "Gold", stock: 12, price: 53000, image: "https://images.unsplash.com/photo-1590662793986-7ebc2c876157?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 18, name: "Anting Threader Tipis", color: "Rose Gold", stock: 20, price: 52000, image: "https://images.unsplash.com/photo-1590662793947-8e0e4321ec39?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            
+            { id: 19, name: "Anting Ear Cuff Minimalis", color: "Silver", stock: 25, price: 45000, image: "https://images.unsplash.com/photo-1590662793964-03845d7c6a45?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 20, name: "Anting Ear Cuff Minimalis", color: "Gold", stock: 20, price: 46000, image: "https://images.unsplash.com/photo-1590662793938-b6ec9a8c043a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 21, name: "Anting Ear Cuff Minimalis", color: "Rose Gold", stock: 18, price: 47000, image: "https://images.unsplash.com/photo-1590662793903-c5a4c5df8d39?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            
+            { id: 22, name: "Anting Huggie Ring", color: "Silver", stock: 10, price: 58000, image: "https://images.unsplash.com/photo-1590662793972-b6a7c1b2d8f9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 23, name: "Anting Huggie Ring", color: "Gold", stock: 14, price: 58000, image: "https://images.unsplash.com/photo-1590662793959-7d0a7e0b0a5e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 24, name: "Anting Huggie Ring", color: "Rose Gold", stock: 12, price: 59000, image: "https://images.unsplash.com/photo-1590662793997-7b0a7e0b0a5e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            
+            { id: 25, name: "Anting Cluster Flower", color: "Silver", stock: 9, price: 62000, image: "https://images.unsplash.com/photo-1590662793911-0f03df8dcd4c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 26, name: "Anting Cluster Flower", color: "Gold", stock: 11, price: 62000, image: "https://images.unsplash.com/photo-1590662793986-7ebc2c876157?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 27, name: "Anting Cluster Flower", color: "Rose Gold", stock: 8, price: 63000, image: "https://images.unsplash.com/photo-1590662793947-8e0e4321ec39?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            
+            { id: 28, name: "Anting Teardrop Elegan", color: "Silver", stock: 8, price: 65000, image: "https://images.unsplash.com/photo-1590662793964-03845d7c6a45?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 29, name: "Anting Teardrop Elegan", color: "Gold", stock: 9, price: 66000, image: "https://images.unsplash.com/photo-1590662793938-b6ec9a8c043a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 30, name: "Anting Teardrop Elegan", color: "Rose Gold", stock: 7, price: 67000, image: "https://images.unsplash.com/photo-1590662793903-c5a4c5df8d39?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            
+            { id: 31, name: "Anting Bar Lurus", color: "Silver", stock: 16, price: 50000, image: "https://images.unsplash.com/photo-1590662793972-b6a7c1b2d8f9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 32, name: "Anting Bar Lurus", color: "Gold", stock: 12, price: 52000, image: "https://images.unsplash.com/photo-1590662793959-7d0a7e0b0a5e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 33, name: "Anting Bar Lurus", color: "Rose Gold", stock: 14, price: 51000, image: "https://images.unsplash.com/photo-1590662793997-7b0a7e0b0a5e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            
+            { id: 34, name: "Anting Ear Jacket Modern", color: "Silver", stock: 9, price: 70000, image: "https://images.unsplash.com/photo-1590662793911-0f03df8dcd4c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 35, name: "Anting Ear Jacket Modern", color: "Gold", stock: 10, price: 71000, image: "https://images.unsplash.com/photo-1590662793986-7ebc2c876157?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 36, name: "Anting Ear Jacket Modern", color: "Rose Gold", stock: 8, price: 72000, image: "https://images.unsplash.com/photo-1590662793947-8e0e4321ec39?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            
+            { id: 37, name: "Anting Ear Climbers", color: "Silver", stock: 13, price: 55000, image: "https://images.unsplash.com/photo-1590662793964-03845d7c6a45?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 38, name: "Anting Ear Climbers", color: "Gold", stock: 11, price: 56000, image: "https://images.unsplash.com/photo-1590662793938-b6ec9a8c043a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 39, name: "Anting Ear Climbers", color: "Rose Gold", stock: 9, price: 57000, image: "https://images.unsplash.com/photo-1590662793903-c5a4c5df8d39?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            
+            { id: 40, name: "Anting Ball Mini", color: "Silver", stock: 18, price: 47000, image: "https://images.unsplash.com/photo-1590662793972-b6a7c1b2d8f9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 41, name: "Anting Ball Mini", color: "Gold", stock: 20, price: 48000, image: "https://images.unsplash.com/photo-1590662793959-7d0a7e0b0a5e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 42, name: "Anting Ball Mini", color: "Rose Gold", stock: 15, price: 49000, image: "https://images.unsplash.com/photo-1590662793997-7b0a7e0b0a5e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            
+            { id: 43, name: "Anting Tassel Rumbai", color: "Silver", stock: 10, price: 60000, image: "https://images.unsplash.com/photo-1590662793911-0f03df8dcd4c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 44, name: "Anting Tassel Rumbai", color: "Gold", stock: 12, price: 61000, image: "https://images.unsplash.com/photo-1590662793986-7ebc2c876157?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 45, name: "Anting Tassel Rumbai", color: "Rose Gold", stock: 11, price: 62000, image: "https://images.unsplash.com/photo-1590662793947-8e0e4321ec39?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            
+            { id: 46, name: "Anting Pom-pom Cute", color: "Silver", stock: 12, price: 50000, image: "https://images.unsplash.com/photo-1590662793964-03845d7c6a45?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 47, name: "Anting Pom-pom Cute", color: "Gold", stock: 15, price: 51000, image: "https://images.unsplash.com/photo-1590662793938-b6ec9a8c043a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 48, name: "Anting Pom-pom Cute", color: "Rose Gold", stock: 14, price: 52000, image: "https://images.unsplash.com/photo-1590662793903-c5a4c5df8d39?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            
+            { id: 49, name: "Anting Hoop Geometris", color: "Silver", stock: 10, price: 58000, image: "https://images.unsplash.com/photo-1590662793972-b6a7c1b2d8f9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 50, name: "Anting Hoop Geometris", color: "Gold", stock: 8, price: 59000, image: "https://images.unsplash.com/photo-1590662793959-7d0a7e0b0a5e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 51, name: "Anting Hoop Geometris", color: "Rose Gold", stock: 11, price: 60000, image: "https://images.unsplash.com/photo-1590662793997-7b0a7e0b0a5e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            
+            { id: 52, name: "Anting Statement Bold", color: "Silver", stock: 6, price: 72000, image: "https://images.unsplash.com/photo-1590662793911-0f03df8dcd4c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 53, name: "Anting Statement Bold", color: "Gold", stock: 7, price: 73000, image: "https://images.unsplash.com/photo-1590662793986-7ebc2c876157?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 54, name: "Anting Statement Bold", color: "Rose Gold", stock: 5, price: 74000, image: "https://images.unsplash.com/photo-1590662793947-8e0e4321ec39?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            
+            { id: 55, name: "Anting Jhumka India", color: "Silver", stock: 8, price: 68000, image: "https://images.unsplash.com/photo-1590662793964-03845d7c6a45?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 56, name: "Anting Jhumka India", color: "Gold", stock: 9, price: 69000, image: "https://images.unsplash.com/photo-1590662793938-b6ec9a8c043a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 57, name: "Anting Jhumka India", color: "Rose Gold", stock: 7, price: 70000, image: "https://images.unsplash.com/photo-1590662793903-c5a4c5df8d39?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            
+            { id: 58, name: "Anting Cuff Chain", color: "Silver", stock: 12, price: 62000, image: "https://images.unsplash.com/photo-1590662793972-b6a7c1b2d8f9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 59, name: "Anting Cuff Chain", color: "Gold", stock: 10, price: 63000, image: "https://images.unsplash.com/photo-1590662793959-7d0a7e0b0a5e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 60, name: "Anting Cuff Chain", color: "Rose Gold", stock: 8, price: 64000, image: "https://images.unsplash.com/photo-1590662793997-7b0a7e0b0a5e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            
+            { id: 61, name: "Anting Spiral Unik", color: "Silver", stock: 12, price: 52000, image: "https://images.unsplash.com/photo-1590662793911-0f03df8dcd4c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 62, name: "Anting Spiral Unik", color: "Gold", stock: 14, price: 53000, image: "https://images.unsplash.com/photo-1590662793986-7ebc2c876157?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 63, name: "Anting Spiral Unik", color: "Rose Gold", stock: 10, price: 54000, image: "https://images.unsplash.com/photo-1590662793947-8e0e4321ec39?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            
+            { id: 64, name: "Anting Mismatched Trendy", color: "Silver", stock: 11, price: 57000, image: "https://images.unsplash.com/photo-1590662793964-03845d7c6a45?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 65, name: "Anting Mismatched Trendy", color: "Gold", stock: 9, price: 58000, image: "https://images.unsplash.com/photo-1590662793938-b6ec9a8c043a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 66, name: "Anting Mismatched Trendy", color: "Rose Gold", stock: 10, price: 59000, image: "https://images.unsplash.com/photo-1590662793903-c5a4c5df8d39?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            
+            { id: 67, name: "Anting Ear Shield Wide", color: "Silver", stock: 7, price: 74000, image: "https://images.unsplash.com/photo-1590662793972-b6a7c1b2d8f9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 68, name: "Anting Ear Shield Wide", color: "Gold", stock: 8, price: 74000, image: "https://images.unsplash.com/photo-1590662793959-7d0a7e0b0a5e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 69, name: "Anting Ear Shield Wide", color: "Rose Gold", stock: 6, price: 75000, image: "https://images.unsplash.com/photo-1590662793997-7b0a7e0b0a5e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            
+            { id: 70, name: "Anting Hoop dengan Charm", color: "Silver", stock: 15, price: 60000, image: "https://images.unsplash.com/photo-1590662793911-0f03df8dcd4c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 71, name: "Anting Hoop dengan Charm", color: "Gold", stock: 13, price: 61000, image: "https://images.unsplash.com/photo-1590662793986-7ebc2c876157?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 72, name: "Anting Hoop dengan Charm", color: "Rose Gold", stock: 11, price: 62000, image: "https://images.unsplash.com/photo-1590662793947-8e0e4321ec39?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            
+            { id: 73, name: "Anting Thread Ball", color: "Silver", stock: 9, price: 50000, image: "https://images.unsplash.com/photo-1590662793964-03845d7c6a45?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 74, name: "Anting Thread Ball", color: "Gold", stock: 10, price: 51000, image: "https://images.unsplash.com/photo-1590662793938-b6ec9a8c043a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 75, name: "Anting Thread Ball", color: "Rose Gold", stock: 8, price: 52000, image: "https://images.unsplash.com/photo-1590662793903-c5a4c5df8d39?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            
+            { id: 76, name: "Anting Industrial Bar", color: "Silver", stock: 9, price: 55000, image: "https://images.unsplash.com/photo-1590662793972-b6a7c1b2d8f9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 77, name: "Anting Industrial Bar", color: "Gold", stock: 8, price: 56000, image: "https://images.unsplash.com/photo-1590662793959-7d0a7e0b0a5e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 78, name: "Anting Industrial Bar", color: "Rose Gold", stock: 7, price: 57000, image: "https://images.unsplash.com/photo-1590662793997-7b0a7e0b0a5e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            
+            { id: 79, name: "Anting Cartilage Mini", color: "Silver", stock: 16, price: 48000, image: "https://images.unsplash.com/photo-1590662793911-0f03df8dcd4c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 80, name: "Anting Cartilage Mini", color: "Gold", stock: 18, price: 48000, image: "https://images.unsplash.com/photo-1590662793986-7ebc2c876157?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 81, name: "Anting Cartilage Mini", color: "Rose Gold", stock: 14, price: 49000, image: "https://images.unsplash.com/photo-1590662793947-8e0e4321ec39?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            
+            { id: 82, name: "Anting Peacock Style", color: "Silver", stock: 5, price: 72000, image: "https://images.unsplash.com/photo-1590662793964-03845d7c6a45?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 83, name: "Anting Peacock Style", color: "Gold", stock: 6, price: 73000, image: "https://images.unsplash.com/photo-1590662793938-b6ec9a8c043a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 84, name: "Anting Peacock Style", color: "Rose Gold", stock: 4, price: 74000, image: "https://images.unsplash.com/photo-1590662793903-c5a4c5df8d39?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            
+            { id: 85, name: "Anting Magnetic Simple", color: "Silver", stock: 18, price: 48000, image: "https://images.unsplash.com/photo-1590662793972-b6a7c1b2d8f9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 86, name: "Anting Magnetic Simple", color: "Gold", stock: 20, price: 48000, image: "https://images.unsplash.com/photo-1590662793959-7d0a7e0b0a5e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 87, name: "Anting Magnetic Simple", color: "Rose Gold", stock: 15, price: 49000, image: "https://images.unsplash.com/photo-1590662793997-7b0a7e0b0a5e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            
+            { id: 88, name: "Anting Clip-on Elegant", color: "Silver", stock: 11, price: 56000, image: "https://images.unsplash.com/photo-1590662793911-0f03df8dcd4c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 89, name: "Anting Clip-on Elegant", color: "Gold", stock: 10, price: 57000, image: "https://images.unsplash.com/photo-1590662793986-7ebc2c876157?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+            { id: 90, name: "Anting Clip-on Elegant", color: "Rose Gold", stock: 12, price: 58000, image: "https://images.unsplash.com/photo-1590662793947-8e0e4321ec39?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let currentFilter = "all";
+        let currentSearch = "";
+
+        // Fungsi untuk menampilkan produk
+        function displayProducts() {
+            const productsGrid = document.getElementById('productsGrid');
+            
+            // Filter produk berdasarkan warna dan pencarian
+            let filteredProducts = products;
+            
+            if (currentFilter !== "all") {
+                filteredProducts = filteredProducts.filter(product => product.color === currentFilter);
+            }
+            
+            if (currentSearch.trim() !== "") {
+                const searchTerm = currentSearch.toLowerCase();
+                filteredProducts = filteredProducts.filter(product => 
+                    product.name.toLowerCase().includes(searchTerm) ||
+                    product.color.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            if (filteredProducts.length === 0) {
+                productsGrid.innerHTML = '<div class="loading">Tidak ada produk yang ditemukan</div>';
+                return;
+            }
+            
+            // Kelompokkan produk berdasarkan nama
+            const productGroups = {};
+            filteredProducts.forEach(product => {
+                if (!productGroups[product.name]) {
+                    productGroups[product.name] = [];
+                }
+                productGroups[product.name].push(product);
+            });
+            
+            // Buat HTML untuk setiap grup produk
+            let productsHTML = '';
+            
+            Object.keys(productGroups).forEach(productName => {
+                const variants = productGroups[productName];
+                const firstVariant = variants[0];
+                
+                // Tentukan kelas stok berdasarkan jumlah
+                let stockClass = "stock-high";
+                if (firstVariant.stock < 5) {
+                    stockClass = "stock-low";
+                } else if (firstVariant.stock < 10) {
+                    stockClass = "stock-medium";
+                }
+                
+                productsHTML += `
+                    <div class="product-card">
+                        <img src="${firstVariant.image}" alt="${productName}" class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-title">${productName}</h3>
+                            
+                            <div class="product-options">
+                                <div class="option-label">Pilih Warna:</div>
+                                <div class="color-select" id="colorSelect-${firstVariant.id}">
+                `;
+                
+                // Tambahkan opsi warna untuk produk ini
+                variants.forEach(variant => {
+                    const colorClass = `color-${variant.color.toLowerCase().replace(' ', '-')}`;
+                    productsHTML += `
+                        <div class="color-option ${colorClass}" 
+                             data-id="${variant.id}"
+                             data-color="${variant.color}"
+                             data-price="${variant.price}"
+                             data-stock="${variant.stock}"
+                             onclick="selectColor('${firstVariant.id}', '${variant.id}', '${variant.color}')">
+                            ${variant.color}
+                        </div>
+                    `;
+                });
+                
+                productsHTML += `
+                                </div>
+                            </div>
+                            
+                            <div class="product-price" id="price-${firstVariant.id}">Rp ${variants[0].price.toLocaleString('id-ID')}</div>
+                            <div class="product-stock" id="stock-${firstVariant.id}">
+                                <span class="stock-indicator ${stockClass}"></span>
+                                Stok: ${variants[0].stock} pcs
+                            </div>
+                            <p class="product-description">Anting elegan dengan desain ${productName.toLowerCase()} yang cocok untuk berbagai kesempatan.</p>
+                            <button class="add-to-cart" data-id="${variants[0].id}" onclick="addToCart(${variants[0].id})">Tambah ke Keranjang</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            productsGrid.innerHTML = productsHTML;
+            
+            // Set warna pertama sebagai terpilih untuk setiap produk
+            Object.keys(productGroups).forEach(productName => {
+                const variants = productGroups[productName];
+                if (variants.length > 0) {
+                    const firstVariantId = variants[0].id;
+                    selectColor(firstVariantId, firstVariantId, variants[0].color);
+                }
+            });
+        }
+
+        // Fungsi untuk memilih warna
+        function selectColor(productGroupId, variantId, color) {
+            // Reset semua pilihan warna untuk grup produk ini
+            const colorSelect = document.getElementById(`colorSelect-${productGroupId}`);
+            if (!colorSelect) return;
+            
+            const colorOptions = colorSelect.querySelectorAll('.color-option');
+            colorOptions.forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Tandai warna yang dipilih
+            const selectedOption = colorSelect.querySelector(`[data-id="${variantId}"]`);
+            if (!selectedOption) return;
+            
+            selectedOption.classList.add('selected');
+            
+            // Update harga dan stok
+            const priceElement = document.getElementById(`price-${productGroupId}`);
+            const stockElement = document.getElementById(`stock-${productGroupId}`);
+            const addToCartButton = selectedOption.closest('.product-card').querySelector('.add-to-cart');
+            
+            if (priceElement) {
+                priceElement.textContent = `Rp ${parseInt(selectedOption.getAttribute('data-price')).toLocaleString('id-ID')}`;
+            }
+            
+            if (stockElement) {
+                const stock = parseInt(selectedOption.getAttribute('data-stock'));
+                let stockClass = "stock-high";
+                if (stock < 5) {
+                    stockClass = "stock-low";
+                } else if (stock < 10) {
+                    stockClass = "stock-medium";
+                }
+                
+                const stockIndicator = stockElement.querySelector('.stock-indicator');
+                if (stockIndicator) {
+                    stockIndicator.className = `stock-indicator ${stockClass}`;
+                }
+                
+                stockElement.innerHTML = `<span class="stock-indicator ${stockClass}"></span> Stok: ${stock} pcs`;
+            }
+            
+            if (addToCartButton) {
+                addToCartButton.setAttribute('data-id', variantId);
+            }
+        }
+
+        // Fungsi untuk menambah produk ke keranjang
+        function addToCart(productId) {
+            const product = products.find(p => p.id == productId);
+            
+            if (!product) {
+                showNotification("Produk tidak ditemukan");
+                return;
+            }
+            
+            // Cek stok
+            if (product.stock <= 0) {
+                showNotification("Maaf, stok produk ini habis");
+                return;
+            }
+            
+            const existingItem = cart.find(item => item.id == productId);
+            
+            if (existingItem) {
+                if (existingItem.quantity >= product.stock) {
+                    showNotification(`Maaf, stok hanya tersisa ${product.stock} pcs`);
+                    return;
+                }
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    color: product.color,
+                    price: product.price,
+                    image: product.image,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            showNotification(`${product.name} (${product.color}) ditambahkan ke keranjang`);
+        }
+
+        // Fungsi untuk memperbarui tampilan keranjang
+        function updateCart() {
+            // Simpan keranjang ke localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            // Perbarui jumlah item di ikon keranjang
+            const cartCount = document.getElementById('cartCount');
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            // Perbarui tampilan keranjang
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            const cartActions = document.getElementById('cartActions');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="empty-cart">Keranjang belanja Anda kosong</div>';
+                cartTotal.style.display = 'none';
+                cartActions.style.display = 'none';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${item.name}</div>
+                            <div class="cart-item-color">Warna: ${item.color}</div>
+                            <div class="cart-item-price">Rp ${item.price.toLocaleString('id-ID')}</div>
+                        </div>
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn decrease" data-id="${item.id}">-</button>
+                            <span class="quantity">${item.quantity}</span>
+                            <button class="quantity-btn increase" data-id="${item.id}">+</button>
+                        </div>
+                        <button class="remove-item" data-id="${item.id}">Hapus</button>
+                    </div>
+                `).join('');
+                
+                // Hitung total
+                const totalAmount = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+                document.getElementById('totalAmount').textContent = totalAmount.toLocaleString('id-ID');
+                
+                cartTotal.style.display = 'block';
+                cartActions.style.display = 'flex';
+                
+                // Tambahkan event listener untuk tombol kuantitas dan hapus
+                document.querySelectorAll('.decrease').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const id = this.getAttribute('data-id');
+                        decreaseQuantity(id);
+                    });
+                });
+                
+                document.querySelectorAll('.increase').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const id = this.getAttribute('data-id');
+                        increaseQuantity(id);
+                    });
+                });
+                
+                document.querySelectorAll('.remove-item').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const id = this.getAttribute('data-id');
+                        removeFromCart(id);
+                    });
+                });
+            }
+        }
+
+        // Fungsi untuk mengurangi kuantitas item
+        function decreaseQuantity(productId) {
+            const item = cart.find(item => item.id == productId);
+            
+            if (item) {
+                if (item.quantity > 1) {
+                    item.quantity -= 1;
+                } else {
+                    cart = cart.filter(item => item.id != productId);
+                }
+                
+                updateCart();
+            }
+        }
+
+        // Fungsi untuk menambah kuantitas item
+        function increaseQuantity(productId) {
+            const item = cart.find(item => item.id == productId);
+            const product = products.find(p => p.id == productId);
+            
+            if (item && product) {
+                if (item.quantity < product.stock) {
+                    item.quantity += 1;
+                    updateCart();
+                } else {
+                    showNotification(`Maaf, stok hanya tersisa ${product.stock} pcs`);
+                }
+            }
+        }
+
+        // Fungsi untuk menghapus item dari keranjang
+        function removeFromCart(productId) {
+            const item = cart.find(item => item.id == productId);
+            if (item) {
+                cart = cart.filter(item => item.id != productId);
+                updateCart();
+                showNotification(`${item.name} (${item.color}) dihapus dari keranjang`);
+            }
+        }
+
+        // Fungsi untuk menampilkan notifikasi
+        function showNotification(message) {
+            // Hapus notifikasi sebelumnya jika ada
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            // Buat elemen notifikasi
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = `
+                <div class="notification-icon">✓</div>
+                <div>${message}</div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Hapus notifikasi setelah 3 detik
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.style.opacity = '0';
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.remove();
+                        }
+                    }, 300);
+                }
+            }, 3000);
+        }
+
+        // Fungsi untuk mengirim pesan WhatsApp
+        function sendWhatsAppOrder() {
+            if (cart.length === 0) {
+                showNotification("Keranjang belanja kosong");
+                return;
+            }
+            
+            const phoneNumber = "6282295290173"; // Nomor WhatsApp tanpa tanda + dan -
+            let message = "Halo, saya ingin memesan anting dari Toko Anting Yani:\n\n";
+            
+            let total = 0;
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                message += `${index + 1}. ${item.name} (${item.color}) - ${item.quantity} x Rp ${item.price.toLocaleString('id-ID')} = Rp ${itemTotal.toLocaleString('id-ID')}\n`;
+            });
+            
+            message += `\nTotal: Rp ${total.toLocaleString('id-ID')}\n\n`;
+            message += "Nama: \nAlamat: \nNo. HP: \n\n";
+            message += "Silakan konfirmasi ketersediaan dan cara pembayarannya.";
+            
+            // Encode pesan untuk URL
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            
+            // Buka WhatsApp di tab baru
+            window.open(whatsappURL, '_blank');
+        }
+
+        // Fungsi untuk filter produk berdasarkan warna
+        function setupFilters() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Hapus kelas aktif dari semua tombol
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Tambahkan kelas aktif ke tombol yang diklik
+                    this.classList.add('active');
+                    
+                    // Update filter saat ini
+                    currentFilter = this.getAttribute('data-color');
+                    
+                    // Tampilkan produk yang difilter
+                    displayProducts();
+                });
+            });
+        }
+
+        // Fungsi untuk pencarian
+        function setupSearch() {
+            const searchInput = document.getElementById('searchInput');
+            
+            searchInput.addEventListener('input', function() {
+                currentSearch = this.value;
+                displayProducts();
+            });
+            
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    displayProducts();
+                }
+            });
+        }
+
+        // Event listener untuk membuka dan menutup modal keranjang
+        document.getElementById('cartIcon').addEventListener('click', function() {
+            document.getElementById('cartModal').style.display = 'flex';
+        });
+
+        document.getElementById('closeCart').addEventListener('click', function() {
+            document.getElementById('cartModal').style.display = 'none';
+        });
+
+        // Event listener untuk tombol kosongkan keranjang
+        document.getElementById('clearCartBtn').addEventListener('click', function() {
+            if (cart.length === 0) return;
+            
+            if (confirm("Apakah Anda yakin ingin mengosongkan keranjang belanja?")) {
+                cart = [];
+                updateCart();
+                showNotification("Keranjang belanja telah dikosongkan");
+            }
+        });
+
+        // Event listener untuk tombol WhatsApp checkout
+        document.getElementById('whatsappCheckoutBtn').addEventListener('click', function() {
+            sendWhatsAppOrder();
+        });
+
+        // Tutup modal saat klik di luar konten
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('cartModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Inisialisasi aplikasi
+        document.addEventListener('DOMContentLoaded', function() {
+            displayProducts();
+            updateCart();
+            setupFilters();
+            setupSearch();
+            
+            // Tampilkan jumlah produk di statistik
+            const totalProducts = Object.keys(products.reduce((acc, product) => {
+                acc[product.name] = true;
+                return acc;
+            }, {})).length;
+            
+            const totalStock = products.reduce((sum, product) => sum + product.stock, 0);
+            
+            // Update statistik jika elemen ada
+            const statNumbers = document.querySelectorAll('.stat-number');
+            if (statNumbers.length >= 3) {
+                statNumbers[0].textContent = totalProducts;
+                statNumbers[1].textContent = products.length;
+                statNumbers[2].textContent = totalStock;
+            }
+        });
+    </script>
+</body>
+</html>
